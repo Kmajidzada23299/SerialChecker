@@ -20,9 +20,9 @@ def is_cyclic(graph):
         for adj in graph[v]:
             if lst[adj] == 1:
                 return True
-        if lst[adj] == 0:
-            if (dfs(adj)):
-                return True
+            if lst[adj] == 0:
+                if dfs(adj):
+                    return True
         lst[v] = 2
         return False
 
@@ -34,10 +34,8 @@ def is_cyclic(graph):
 
 
 transaction_table = sys.stdin.read().strip().splitlines()
-
 transactions = []
 transaction = []
-
 for row in transaction_table:
     if row == "T":
         if len(transaction) != 0:
@@ -55,15 +53,8 @@ for i in range(n):
         for inst1 in transactions[i]:
             for inst2 in transactions[j]:
                 if conf(inst1[1], inst2[1]):
-                    graph[i].add(j) if inst1[0] < inst2[0] else graph[j].add(i)
-
-print(transactions)
-i = 1
-for transaction in transactions:
-    print("transaction ", i, sep=" ")
-    i += 1
-    for op in transaction:
-        print(op[0], op[1], sep=" ")
-
-print(graph)
+                    if inst1[0] < inst2[0]:
+                        graph[i].add(j)
+                    else:
+                        graph[j].add(i)
 print(0 if is_cyclic(graph) else 1)
