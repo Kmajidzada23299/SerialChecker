@@ -11,6 +11,28 @@ def conf(a, b):
     return item_a == item_b and (type_a == "WRITE" or type_b == "WRITE")
 
 
+def is_cyclic(graph):
+    n = len(graph)
+    lst = [0 for i in range(n)]
+
+    def dfs(v):
+        lst[v] = 1
+        for adj in graph[v]:
+            if lst[adj] == 1:
+                return True
+        if lst[adj] == 0:
+            if (dfs(adj)):
+                return True
+        lst[v] = 2
+        return False
+
+    for k in range(n):
+        if lst[k] == 0:
+            if dfs(k):
+                return True
+    return False
+
+
 transaction_table = sys.stdin.read().strip().splitlines()
 
 transactions = []
@@ -44,3 +66,4 @@ for transaction in transactions:
         print(op[0], op[1], sep=" ")
 
 print(graph)
+print(0 if is_cyclic(graph) else 1)
